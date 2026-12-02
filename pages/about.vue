@@ -48,9 +48,9 @@ usePageSeo({
         </div>
         <div class="bg-term-bg px-7 py-6">
           <div class="flex justify-between items-baseline gap-4 mb-2">
-            <h4 class="m-0 text-[15px] font-semibold">Accessible support</h4>
+            <h4 class="m-0 text-[15px] font-semibold">A team you can reach</h4>
           </div>
-          <p class="font-sans m-0 text-sm leading-[1.65] text-term-mid">In-person meetings most weeks, virtual meetings as needed, and email and Discord availability nearly 24/7.</p>
+          <p class="font-sans m-0 text-sm leading-[1.65] text-term-mid">Partners can meet with us in person, schedule virtual calls, and reach our team by email or Discord whenever questions come up.</p>
         </div>
       </div>
     </div>

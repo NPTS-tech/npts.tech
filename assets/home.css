@@ -185,6 +185,44 @@
 .hm-live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); animation: hm-pulse 2s ease-in-out infinite; }
 @keyframes hm-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(52,168,107,.5); } 50% { box-shadow: 0 0 0 6px rgba(52,168,107,0); } }
 
+/* Benefit illustrations (components/home/BenefitVisual.vue) */
+.hm-vx-two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.hm-vx-two .hm-mini { padding: 16px; max-width: none; margin: 0; min-width: 0; }
+.hm-vx-two .hm-mini-head { flex-wrap: wrap; gap: 4px 10px; }
+.hm-vx-two .hm-ch { font-size: 13px; gap: 8px; }
+.hm-vx-two .hm-ch span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-vx-before { opacity: .75; }
+.hm-vx-arrow { font-family: 'IBM Plex Mono', monospace; color: var(--acc); font-size: 20px; }
+.hm-sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 14px; }
+.hm-sheet span { height: 16px; background: #222927; }
+.hm-sheet span.x { background: #3a2a22; }
+.hm-sheet span.y { background: #34301c; }
+.hm-stage { container-type: inline-size; }
+@media (max-width: 560px) { .hm-vx-two { grid-template-columns: 1fr; } .hm-vx-arrow { transform: rotate(90deg); justify-self: center; } }
+/* When the picture area is narrow (mid-size laptops), stack the two cards and trim the "before" one */
+@container (max-width: 620px) {
+  .hm-panel { padding: 20px; }
+  .hm-vx-two { grid-template-columns: 1fr; gap: 6px; }
+  .hm-vx-arrow { transform: rotate(90deg); justify-self: center; line-height: 1; }
+  .hm-vx-before .hm-sheet span:nth-child(n+9), .hm-vx-before > .hm-cap { display: none; }
+  .hm-vx-two .hm-ch { padding: 7px 2px; }
+}
+.hm-phone { width: 250px; margin: 0 auto; background: var(--card); border: 1px solid var(--rule); border-radius: 26px !important; padding: 18px 18px 22px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.hm-phone-bar { width: 64px; height: 5px; border-radius: 4px; background: #2c3431; margin: 0 auto 18px; }
+.hm-phone-h { font-size: 19px; margin: 6px 0 14px; }
+.hm-field { border: 1px solid var(--line); background: var(--bg); padding: 9px 10px; font-size: 12.5px; color: var(--dim); margin-bottom: 8px; }
+.hm-field.tall { height: 54px; }
+.hm-phone-btn { background: var(--acc); color: #06140c; text-align: center; font-weight: 600; font-size: 13.5px; padding: 10px; margin-top: 4px; }
+.hm-phone-ok { font-size: 12px; color: var(--mid); margin-top: 12px; display: flex; gap: 6px; align-items: center; }
+.hm-phone-ok span { color: var(--acc); }
+.hm-phone-check { width: 46px; height: 46px; border-radius: 50%; background: var(--accd); color: var(--acc); display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 4px auto 10px; }
+.hm-phone-p { text-align: center; font-size: 13px; color: var(--mid); margin: -6px 0 16px; line-height: 1.5; }
+.hm-step { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--mid); }
+.hm-step .d { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--rule); flex: none; }
+.hm-step .d.on { background: var(--acc); border-color: var(--acc); }
+.hm-panel.on .hm-field, .hm-panel.on .hm-step { animation: hm-fade .6s cubic-bezier(.16,1,.3,1) both; }
+.hm-panel.on .hm-field:nth-of-type(2), .hm-panel.on .hm-step:nth-of-type(2) { animation-delay: .1s; }
+
 /* ---------- Case studies ---------- */
 .hm-cases { display: grid; gap: 28px; margin-top: 48px; }
 @media (min-width: 800px) { .hm-cases { grid-template-columns: 1fr 1fr; } }

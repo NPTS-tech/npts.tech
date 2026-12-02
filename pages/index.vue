@@ -49,12 +49,12 @@ const projects = [
 
 // ---------- Benefits: on wide screens the section pins and advances as you scroll ----------
 const benefits = [
-  { title: 'Save staff time', body: 'Replace hand counts and spreadsheets with tools built for how your team works.', to: '/case-studies/hope-restored-missions', link: 'Hope Restored Missions' },
-  { title: 'Reach more people', body: 'Serve the people you used to turn away. Any Carson’s Village family can now create its own support page.', to: '/case-studies/carsons-village', link: 'Carson’s Village' },
-  { title: 'Raise more support', body: 'Make giving easier. Carson’s Village family pages raise $50,000–$70,000 a year.', to: '/case-studies/carsons-village', link: 'Carson’s Village' },
+  { title: 'Save staff time', body: 'Replace hand counts, spreadsheets, and copy-and-paste with tools built for how your team works.' },
+  { title: 'Reach more people', body: 'Serve the people you used to turn away, with tools they can use on their own, any time.' },
+  { title: 'Raise more support', body: 'Make it easier for supporters to give and share, so more people can help.' },
   { title: 'Prove your impact', body: 'Accurate numbers for grant applications and donor reports, instead of estimates.' },
-  { title: 'A better experience', body: 'A dignified, easy page for a grieving family, without waiting on staff.', to: '/case-studies/carsons-village', link: 'Carson’s Village' },
-  { title: 'Technology you can count on', body: 'We host and maintain it for the long term, so it doesn’t disappear when a volunteer moves on.', to: '/programs', link: 'How we support you' },
+  { title: 'A better experience', body: 'Make your services easier and more dignified for the people you serve, not just faster for staff.' },
+  { title: 'Technology you can count on', body: 'We host and maintain it for the long term, so it doesn’t disappear when a volunteer moves on.' },
 ]
 const active = ref(0)
 const ben = ref<HTMLElement | null>(null)
@@ -199,8 +199,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <div v-reveal="240" class="hm-col">
             <div class="hm-label dim">[ Support ]</div>
             <div class="hm-box">
-              <div class="hm-ch" style="--n: 0"><span>Email</span><span>Nearly 24/7</span></div>
-              <div class="hm-ch" style="--n: 1"><span>Discord</span><span>Nearly 24/7</span></div>
+              <div class="hm-ch" style="--n: 0"><span>Email</span><span>Between meetings</span></div>
+              <div class="hm-ch" style="--n: 1"><span>Discord</span><span>Between meetings</span></div>
               <div class="hm-ch" style="--n: 2"><span>In person</span><span>Most weeks</span></div>
               <div class="hm-ch" style="--n: 3"><span>Video call</span><span>As needed</span></div>
             </div>
@@ -236,7 +236,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
                 </button>
                 <div class="body"><div>
                   <p>{{ b.body }}</p>
-                  <NuxtLink v-if="b.to" :to="b.to" class="hm-link">{{ b.link }} <span class="arr">→</span></NuxtLink>
                   <!-- Phones and tablets: the picture opens right under the item -->
                   <div v-if="!wide && active === i" class="hm-panel on hm-panel-inline"><BenefitVisual :index="i" /></div>
                 </div></div>
