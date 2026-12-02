@@ -71,7 +71,6 @@ const article: CaseStudy = {
               'Hosts the inventory system so it stays online for HRM’s staff and volunteers.',
               'Maintains the application now that the EPICS team’s semester is over.',
               'Keeps the students’ work usable, so HRM can rely on it day to day. Today it is fully in use.',
-              'Does this with volunteers, most of whom came up through UTDesign EPICS themselves.',
             ],
           },
         },
@@ -81,7 +80,7 @@ const article: CaseStudy = {
       label: 'The impact',
       heading: 'Less counting, better data.',
       body: [
-        'According to HRM, the system has eased its staffing constraints. Because its inventory and service data is now granular and accurate, it may also help HRM secure future grants. None of that would last without someone keeping the system running, and that is the work NPTS does.',
+        'According to HRM, the system has eased its staffing constraints. Its inventory and service data is now granular and accurate, and HRM has already used that data to secure grant funding. NPTS hosts and maintains the system, so these benefits continue long after the student team has moved on.',
       ],
     },
   ],
