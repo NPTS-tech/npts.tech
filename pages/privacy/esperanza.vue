@@ -24,7 +24,7 @@ const headingClass = 'text-[19px] md:text-[21px] font-medium text-term-fg leadin
       <div class="flex flex-col gap-9">
         <section class="space-y-4">
           <p :class="bodyClass">
-            Esperanza (hereby referred to as "Esperanza," "the App," "we," or "us") is an application maintained by NPTS (Non-Profit Technical Support). The App provides a way for people in the Esperanza community to sign up for events hosted by Esperanza Community Center and its partners (hereby known as providers).
+            Esperanza (hereby referred to as "Esperanza," "the App," "we," or "us") is an application maintained by NPTS (Non-Profit Technical Support). The App provides a way for people in the Esperanza community (hereby known as "users") to sign up for events hosted by Esperanza Community Center (hereby known as "admins" or "administrators") and its partners (hereby known as providers). Both admins and providers are distinct from users.
           </p>
           <p :class="bodyClass">
             This Privacy Policy explains what information the App uses, how that information is handled, and what choices you have regarding your information.
