@@ -19,7 +19,7 @@ usePageSeo({ title: category.label, description: category.description })
       <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">{{ category.label }}</h1>
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">{{ category.description }}</p>
     </div>
-    <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
+    <div class="px-5 md:px-10 py-14 md:py-[68px]">
       <DocumentList :documents="documents" :pending="pending" :error="error" />
     </div>
   </div>

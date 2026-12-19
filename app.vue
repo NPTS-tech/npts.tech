@@ -1,7 +1,8 @@
 <template>
-  <div class="min-h-screen bg-term-bg text-term-fg font-sans">
+  <!-- Column layout: main grows to fill the screen, so the footer sits at the bottom of short pages. -->
+  <div class="min-h-screen flex flex-col bg-term-bg text-term-fg font-sans">
     <NavBar />
-    <main>
+    <main class="flex-1">
       <NuxtPage />
     </main>
     <AppFooter />
