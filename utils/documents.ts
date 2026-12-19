@@ -18,6 +18,11 @@ export const documentCategories: DocumentCategory[] = [
     label: 'Budget requests',
     description: 'The work we plan for the coming year, what it costs, and what we are asking funders to cover.',
   },
+  {
+    generator: 'fact-sheet',
+    label: 'Fact sheets',
+    description: 'Short overviews of our services and programs, for nonprofits and funders.',
+  },
 ]
 
 export function findDocumentCategory(generator: string): DocumentCategory | undefined {

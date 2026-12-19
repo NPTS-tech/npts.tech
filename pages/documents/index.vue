@@ -7,7 +7,7 @@ function byGenerator(generator: string) {
 
 usePageSeo({
   title: 'Documents',
-  description: 'NPTS annual reports and budget requests, published as PDFs.',
+  description: 'NPTS annual reports, budget requests, and fact sheets, published as PDFs.',
 })
 </script>
 
@@ -15,7 +15,7 @@ usePageSeo({
   <div class="bg-term-bg text-term-fg font-mono">
     <div class="px-5 md:px-10 pt-14 md:pt-[76px] pb-14 border-b border-term-line">
       <SectionLabel class="mb-6">Documents</SectionLabel>
-      <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">Reports and budget requests.</h1>
+      <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">Reports, budget requests, and fact sheets.</h1>
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">Every document we publish about our work and our funding, as a PDF.</p>
     </div>
     <div v-for="category in documentCategories" :key="category.generator" class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line last:border-b-0">
