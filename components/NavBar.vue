@@ -12,6 +12,7 @@ const pages = [
   { label: 'partners', to: '/partners' },
   { label: 'case studies', to: '/case-studies' },
   { label: 'about', to: '/about' },
+  { label: 'documents', to: '/documents' },
 ]
 
 const open = ref(false) // "who are you?" dropdown (wide screens)

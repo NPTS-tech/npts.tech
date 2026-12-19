@@ -18,6 +18,15 @@
         <NuxtLink to="/donate" class="hover:text-term-acc block py-1 md:py-0">Donate</NuxtLink>
         <NuxtLink to="/support" class="hover:text-term-acc block py-1 md:py-0">Contact</NuxtLink>
       </div>
+      <div>
+        <div class="text-term-fg mb-1">Documents</div>
+        <NuxtLink
+          v-for="category in documentCategories"
+          :key="category.generator"
+          :to="`/documents/${category.generator}`"
+          class="hover:text-term-acc block py-1 md:py-0"
+        >{{ category.label }}</NuxtLink>
+      </div>
     </div>
   </footer>
 </template>

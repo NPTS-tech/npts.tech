@@ -27,6 +27,8 @@ This document outlines the essential conventions, commands, and patterns to help
 - `/content`: Markdown files (`.md`) used by the Nuxt Content module (e.g., `story.md`, `contact.md`, `programs.md`).
 - `/public/img`: Static assets like logos and hero images.
 - `/assets`: Global CSS (like `main.css`).
+- `/pages/documents`: `/documents` and `/documents/<generator>` list the PDFs published by the `npts-tech/generators` repo. The browser fetches `https://npts-tech.github.io/generators/manifest.json` (`runtimeConfig.public.documentsManifestUrl`) through `composables/useDocumentManifest.ts`, so a new PDF shows up without rebuilding this site.
+- `/utils/documents.ts`: one category per generator (label, description). The nav, footer, and `/documents` pages are built from it. A new generator needs an entry here before its documents appear; build-time prerendering finds the category pages through the footer links.
 
 ## ✍️ Code Patterns & Conventions
 
