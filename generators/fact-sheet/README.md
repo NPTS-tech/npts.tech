@@ -14,7 +14,7 @@ pnpm --filter @npts/fact-sheet run build -- data/for-funders.yml --out-dir dist 
 
 The PDF is written to `generators/fact-sheet/dist/npts-<title-slug>.pdf`. On the site it is published as `/documents/files/fact-sheet/<data-file-stem>.pdf`, e.g. `/documents/files/fact-sheet/for-funders.pdf`.
 
-The landing page for each sheet is generated from the same YAML by `npts.tech/pages/fact-sheets/*`; `sheet.summary` is the landing skim and the PDF carries the full sections.
+The landing page for each sheet is generated from the same YAML by `npts.tech/pages/fact-sheets/[slug].vue`; `sheet.summary` is the landing skim and the PDF carries the full sections. `/fact-sheets` redirects to the `/documents` library.
 
 - A sheet is at most two US Letter pages. The generator refuses to write a PDF when content overflows a page; trim it or move a section to page 2.
 - The page header (`NON-PROFIT TECHNICAL SUPPORT · FACT SHEET`) and footer (`NPTS · npts.tech · info@npts.tech`, page count) are fixed in `src/template.mjs`, so every sheet carries the same contact.
@@ -24,7 +24,7 @@ The landing page for each sheet is generated from the same YAML by `npts.tech/pa
 | Key | What goes in it |
 |---|---|
 | `sheet.title` | Heading on page 1. Also the title in the site listing. |
-| `sheet.category` | Heading in the website fact-sheets index: `Info Sheets` or `Program Sheets`. |
+| `sheet.category` | Category grouping in `/documents`: `Info Sheets` or `Program Sheets`. |
 | `sheet.draft` | `true` builds the PDF locally but keeps it out of the published site tree and landing pages. |
 | `sheet.summary` | Bullets in the highlighted box under the title; also the skim shown on the landing page. |
 | `sheet.sections[]` | `heading`, optional `page` (1 or 2, default 1, no gaps), and ordered `blocks`. |

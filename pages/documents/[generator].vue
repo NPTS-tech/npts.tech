@@ -20,9 +20,6 @@ usePageSeo({ title: category.label, description: category.description })
       <NuxtLink to="/documents" class="inline-block mb-6 hover:opacity-80 tap-target"><SectionLabel>Documents</SectionLabel></NuxtLink>
       <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">{{ category.label }}</h1>
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">{{ category.description }}</p>
-      <p v-if="category.source === 'fact-sheet'" class="font-sans text-sm leading-[1.65] text-term-mid m-0 mt-4">
-        <NuxtLink to="/fact-sheets" class="text-term-acc border-b border-term-acc/40 tap-target">Browse fact sheets by category →</NuxtLink>
-      </p>
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px]">
       <FactSheetGrid v-if="category.source === 'fact-sheet'" :sheets="sheets" />

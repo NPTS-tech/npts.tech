@@ -29,7 +29,7 @@ This document outlines the essential conventions, commands, and patterns to help
 - `/assets`: Global CSS (like `main.css`).
 - `/pages/documents`: `/documents` and `/documents/<category>` list the PDFs published from the `generators/` workspace. Document metadata is read at build time through `virtual:documents` (`scripts/generator-documents.mjs`) and `virtual:fact-sheets` (`scripts/fact-sheets.mjs`). `pnpm run build:docs` builds the PDFs into `.output/public/documents/files/`.
 - `/utils/documents.ts`: the four document categories (Info Sheets, Program Sheets, Annual Reports, Budget Requests). The nav, footer, and `/documents` pages are built from it. A new generator needs an entry here before its documents appear; build-time prerendering finds the category pages through the footer links.
-- `/pages/fact-sheets/index.vue` and `/pages/fact-sheets/[slug].vue`: landing pages generated from `generators/fact-sheet/data/*.yml` through the `virtual:fact-sheets` Vite plugin in `nuxt.config.ts` and `scripts/fact-sheets.mjs`. Published sheets are statically generated; sheets with `sheet.draft: true` are visible in dev only and excluded from the production bundle.
+- `/pages/fact-sheets/[slug].vue`: landing pages generated from `generators/fact-sheet/data/*.yml` through the `virtual:fact-sheets` Vite plugin in `nuxt.config.ts` and `scripts/fact-sheets.mjs`. The `/fact-sheets` index redirects to `/documents`. Published sheets are statically generated; sheets with `sheet.draft: true` are visible in dev only and excluded from the production bundle.
 
 ## ✍️ Code Patterns & Conventions
 

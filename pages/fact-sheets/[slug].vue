@@ -16,7 +16,7 @@ usePageSeo({
 <template>
   <div class="bg-term-bg text-term-fg font-mono">
     <div class="px-5 md:px-10 pt-14 md:pt-[76px] pb-12 md:pb-14 border-b border-term-line">
-      <NuxtLink to="/fact-sheets" class="inline-block mb-6 hover:opacity-80 tap-target"><SectionLabel>Fact sheets</SectionLabel></NuxtLink>
+      <NuxtLink to="/documents" class="inline-block mb-6 hover:opacity-80 tap-target"><SectionLabel>Documents</SectionLabel></NuxtLink>
       <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-5">{{ sheet.category }}</div>
       <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[26ch] text-pretty">{{ sheet.title }}</h1>
       <p v-if="sheet.draft" class="font-mono text-xs text-term-warn m-0">Draft — not for distribution.</p>
@@ -36,7 +36,7 @@ usePageSeo({
             class="text-[15px] font-semibold text-term-bg bg-term-acc px-6 py-4 hover:bg-term-accHi"
           >Download the one-pager (PDF) →</a>
           <span v-else class="text-[13px] text-term-warn">Draft — PDF not published.</span>
-          <NuxtLink to="/fact-sheets" class="text-[13px] text-term-acc border-b border-term-acc/40 tap-target">All fact sheets →</NuxtLink>
+          <NuxtLink to="/documents" class="text-[13px] text-term-acc border-b border-term-acc/40 tap-target">All documents →</NuxtLink>
         </div>
       </div>
     </div>

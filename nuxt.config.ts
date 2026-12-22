@@ -5,7 +5,7 @@ import { readFactSheets } from './scripts/fact-sheets.mjs'
 import { readGeneratorDocuments } from './scripts/generator-documents.mjs'
 
 // Pages left out of sitemap.xml (redirects).
-const SITEMAP_EXCLUDE = ['/services', '/documents/fact-sheet']
+const SITEMAP_EXCLUDE = ['/services', '/documents/fact-sheet', '/fact-sheets']
 
 function factSheetsVirtualPlugin() {
   const virtualId = 'virtual:fact-sheets'
@@ -84,11 +84,12 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
-    '/documents/fact-sheet': { redirect: '/fact-sheets' },
+    '/documents/fact-sheet': { redirect: '/documents' },
+    '/fact-sheets': { redirect: '/documents' },
   },
   nitro: {
     prerender: {
-      routes: ['/', '/documents/fact-sheet'],
+      routes: ['/', '/documents/fact-sheet', '/fact-sheets'],
     },
   },
   hooks: {

@@ -8,22 +8,6 @@ export interface FactSheet {
   summary: string[]
 }
 
-export interface FactSheetCategory {
-  name: string
-  description: string
-}
-
-export const factSheetCategories: FactSheetCategory[] = [
-  {
-    name: 'Info Sheets',
-    description: 'Short overviews for nonprofits, funders, and students.',
-  },
-  {
-    name: 'Program Sheets',
-    description: 'One-page overviews of NPTS programs and products.',
-  },
-]
-
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (ch) => ({
     '&': '&amp;',
