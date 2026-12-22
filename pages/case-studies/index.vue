@@ -47,20 +47,22 @@ usePageSeo({
 </script>
 
 <template>
-  <div class="bg-term-bg text-term-fg font-mono">
-    <div class="px-5 md:px-10 pt-14 md:pt-[76px] pb-14 border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ CASE STUDIES ]</div>
-      <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">Projects built for our partners.</h1>
-      <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">Bespoke solutions built for nonprofit partners through experiential learning programs, and the hosting and support that keeps them running.</p>
-    </div>
-    <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ STORIES ]</div>
+  <PageShell>
+    <PageHero
+      eyebrow="CASE STUDIES"
+      title="Projects built for our partners."
+      description="Bespoke solutions built for nonprofit partners through experiential learning programs, and the hosting and support that keeps them running."
+    />
+
+    <PageSection>
+      <SectionHeading variant="eyebrow" class="mb-8">STORIES</SectionHeading>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <CaseStudyCard v-for="story in stories" :key="story.to" :story="story" />
       </div>
-    </div>
-    <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ PROJECTS ]</div>
+    </PageSection>
+
+    <PageSection>
+      <SectionHeading variant="eyebrow" class="mb-8">PROJECTS</SectionHeading>
       <div class="border border-term-line">
         <div
           v-for="(study, i) in caseStudies"
@@ -73,22 +75,23 @@ usePageSeo({
               <div class="text-xs text-term-dim">./{{ study.slug }}</div>
               <div class="text-xs whitespace-nowrap" :class="study.status === 'maintenance' ? 'text-term-acc' : 'text-term-warn'">{{ study.status }}</div>
             </div>
-            <h2 class="text-[26px] font-medium leading-[1.25] m-0 mb-2">{{ study.title }}</h2>
-            <a :href="study.partnerUrl" target="_blank" rel="noopener" class="text-sm font-semibold text-term-mid hover:text-term-acc tap-target">{{ study.partner }}</a>
+            <h3 class="text-[26px] font-medium leading-[1.25] m-0 mb-2">{{ study.title }}</h3>
+            <ActionLink :href="study.partnerUrl" external variant="inline" size="md">{{ study.partner }}</ActionLink>
           </div>
           <div>
             <p class="font-sans text-base leading-[1.65] text-term-mid m-0">{{ study.summary }}</p>
-            <a
+            <ActionLink
               v-if="study.liveUrl"
               :href="study.liveUrl"
-              target="_blank"
-              rel="noopener"
-              class="inline-block mt-5 text-[13px] text-term-acc border-b border-term-acc/40 tap-target"
-            >view live →</a>
+              external
+              variant="arrow"
+              class="inline-block mt-5"
+            >view live →</ActionLink>
           </div>
         </div>
       </div>
-    </div>
+    </PageSection>
+
     <SponsorBanner />
-  </div>
+  </PageShell>
 </template>

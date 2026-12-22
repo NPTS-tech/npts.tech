@@ -8,7 +8,7 @@ defineProps<{ study: CaseStudy }>()
 </script>
 
 <template>
-  <div class="bg-term-bg text-term-fg font-mono">
+  <PageShell>
     <CaseStudyHero
       :title="study.title"
       :summary="study.summary"
@@ -40,5 +40,5 @@ defineProps<{ study: CaseStudy }>()
     />
 
     <SponsorBanner />
-  </div>
+  </PageShell>
 </template>

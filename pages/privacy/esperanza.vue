@@ -11,7 +11,7 @@ const headingClass = 'text-[19px] md:text-[21px] font-medium text-term-fg leadin
 </script>
 
 <template>
-  <div class="bg-term-bg text-term-fg font-mono">
+  <PageShell>
     <article class="max-w-[72ch] mx-auto px-5 md:px-10 py-12 md:py-16">
       <header class="pb-8 mb-8 border-b border-term-line">
         <div class="text-xs text-term-acc tracking-[0.1em] uppercase mb-3">[ PRIVACY POLICY ]</div>
@@ -136,5 +136,5 @@ const headingClass = 'text-[19px] md:text-[21px] font-medium text-term-fg leadin
         </section>
       </div>
     </article>
-  </div>
+  </PageShell>
 </template>

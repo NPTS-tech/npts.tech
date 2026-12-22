@@ -9,15 +9,10 @@
         :class="{ 'border-b border-term-line': index < documents.length - 1 }"
       >
         <div class="flex-1">
-          <component :is="props.headingLevel" class="text-[18px] font-medium m-0 mb-1">{{ doc.title }}</component>
+          <h3 class="text-[18px] font-medium m-0 mb-1">{{ doc.title }}</h3>
           <div class="text-xs text-term-dim">PDF</div>
         </div>
-        <a
-          :href="doc.url"
-          target="_blank"
-          rel="noopener"
-          class="self-start md:self-auto min-h-[44px] inline-flex items-center text-[13px] text-term-fg border border-term-rule px-4 shrink-0 hover:border-term-acc hover:text-term-acc"
-        >Open PDF →</a>
+        <DownloadLink :href="doc.url" align="auto">Open PDF →</DownloadLink>
       </div>
     </template>
   </div>
@@ -26,10 +21,7 @@
 <script setup lang="ts">
 import type { PublishedDocument } from '~/utils/documents'
 
-const props = withDefaults(defineProps<{
+defineProps<{
   documents: PublishedDocument[]
-  headingLevel?: 'h2' | 'h3'
-}>(), {
-  headingLevel: 'h3',
-})
+}>()
 </script>

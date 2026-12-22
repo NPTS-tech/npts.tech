@@ -15,15 +15,19 @@ usePageSeo({ title: category.label, description: category.description })
 </script>
 
 <template>
-  <div class="bg-term-bg text-term-fg font-mono">
-    <div class="px-5 md:px-10 pt-14 md:pt-[76px] pb-14 border-b border-term-line">
-      <NuxtLink to="/documents" class="inline-block mb-6 hover:opacity-80 tap-target"><SectionLabel>Documents</SectionLabel></NuxtLink>
-      <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[24ch] text-pretty">{{ category.label }}</h1>
-      <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">{{ category.description }}</p>
-    </div>
-    <div class="px-5 md:px-10 py-14 md:py-[68px]">
-      <SheetRows v-if="category.source === 'fact-sheet'" :sheets="sheets" heading-level="h2" />
-      <DocumentList v-else :documents="documents" heading-level="h2" />
-    </div>
-  </div>
+  <PageShell>
+    <PageHero :title="category.label" :description="category.description">
+      <template #before>
+        <NuxtLink to="/documents" class="inline-block mb-6 hover:opacity-80 tap-target">
+          <EyebrowLabel>Documents</EyebrowLabel>
+        </NuxtLink>
+      </template>
+    </PageHero>
+
+    <PageSection :bordered="false">
+      <SectionHeading variant="eyebrow" class="sr-only">Published documents</SectionHeading>
+      <SheetRows v-if="category.source === 'fact-sheet'" :sheets="sheets" />
+      <DocumentList v-else :documents="documents" />
+    </PageSection>
+  </PageShell>
 </template>
