@@ -29,7 +29,7 @@ const classes = computed(() => {
   }
   if (variant === 'outline') {
     return [
-      'text-term-fg border border-term-rule hover:border-term-acc',
+      'text-term-fg border border-term-control hover:border-term-acc',
       size === 'sm' ? 'text-[13px] px-[14px] py-[9px]' : 'text-[15px] px-6 py-4',
     ]
   }
