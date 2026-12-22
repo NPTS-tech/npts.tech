@@ -4,8 +4,25 @@ import { join } from 'node:path'
 import { readFactSheets } from './scripts/fact-sheets.mjs'
 import { readGeneratorDocuments } from './scripts/generator-documents.mjs'
 
+const publishedFactSheets = readFactSheets()
+const factSheetRedirects = Object.fromEntries(
+  publishedFactSheets.map((sheet) => [
+    `/fact-sheets/${sheet.slug}`,
+    {
+      redirect: sheet.category === 'Program Sheets'
+        ? `/programs#${sheet.slug}`
+        : `/documents/info-sheets#${sheet.slug}`,
+    },
+  ]),
+)
+
 // Pages left out of sitemap.xml (redirects).
-const SITEMAP_EXCLUDE = ['/services', '/documents/fact-sheet', '/fact-sheets']
+const SITEMAP_EXCLUDE = [
+  '/services',
+  '/documents/fact-sheet',
+  '/fact-sheets',
+  ...Object.keys(factSheetRedirects),
+]
 
 function factSheetsVirtualPlugin() {
   const virtualId = 'virtual:fact-sheets'
@@ -86,10 +103,11 @@ export default defineNuxtConfig({
   routeRules: {
     '/documents/fact-sheet': { redirect: '/documents' },
     '/fact-sheets': { redirect: '/documents' },
+    ...factSheetRedirects,
   },
   nitro: {
     prerender: {
-      routes: ['/', '/documents/fact-sheet', '/fact-sheets'],
+      routes: ['/', '/documents/fact-sheet', '/fact-sheets', ...Object.keys(factSheetRedirects)],
     },
   },
   hooks: {

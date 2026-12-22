@@ -20,7 +20,7 @@ defineProps<{
       <h2 class="text-[21px] md:text-[23px] font-medium m-0 mb-3 leading-[1.25]">{{ sheet.title }}</h2>
       <p class="font-sans text-sm leading-[1.65] text-term-mid m-0 mb-5" v-html="renderFactSheetInline(sheet.summary[0] ?? '')"></p>
       <div class="mt-auto flex flex-wrap items-center gap-4">
-        <NuxtLink :to="`/fact-sheets/${sheet.slug}`" class="text-sm font-semibold text-term-bg bg-term-acc px-5 py-3 hover:bg-term-accHi">Open fact sheet →</NuxtLink>
+        <NuxtLink :to="`/programs#${sheet.slug}`" class="text-sm font-semibold text-term-bg bg-term-acc px-5 py-3 hover:bg-term-accHi">Open program →</NuxtLink>
         <a
           v-if="!sheet.draft"
           :href="`/documents/files/fact-sheet/${sheet.slug}.pdf`"

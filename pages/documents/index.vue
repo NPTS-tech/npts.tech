@@ -21,7 +21,8 @@ usePageSeo({
         <NuxtLink :to="`/documents/${category.slug}`" class="hover:opacity-80 tap-target"><SectionLabel>{{ category.label }}</SectionLabel></NuxtLink>
         <p class="font-sans text-sm text-term-dim m-0 max-w-[62ch] md:text-right">{{ category.description }}</p>
       </div>
-      <FactSheetGrid v-if="category.source === 'fact-sheet'" :sheets="factSheetsFor(category.label)" />
+      <SheetRows v-if="category.slug === 'info-sheets'" :sheets="factSheetsFor(category.label)" />
+      <FactSheetGrid v-else-if="category.source === 'fact-sheet'" :sheets="factSheetsFor(category.label)" />
       <DocumentList v-else :documents="getGeneratorDocuments(category.slug)" />
     </div>
   </div>
