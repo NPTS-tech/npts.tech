@@ -29,7 +29,7 @@ const titleClass = computed(() => {
 })
 
 const bodyClass = computed(() => [
-  props.size === 'home' ? 'leading-[1.6] mb-4' : props.size === 'compact' ? 'leading-[1.6]' : 'leading-[1.65]',
+  props.size === 'home' ? 'leading-[1.6] mb-4' : props.size === 'compact' ? 'leading-[1.6]' : props.size === 'large' ? 'leading-[1.6]' : 'leading-[1.65]',
   props.size === 'large' ? 'text-[15px]' : 'text-sm',
 ])
 </script>
