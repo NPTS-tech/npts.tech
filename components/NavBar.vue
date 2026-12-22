@@ -7,7 +7,6 @@ const audiences = [
 ]
 
 const pages = [
-  { label: 'home', to: '/' },
   { label: 'programs', to: '/programs' },
   { label: 'partners', to: '/partners' },
   { label: 'case studies', to: '/case-studies' },
@@ -45,7 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav class="border-b border-term-line bg-term-bg text-term-fg font-mono relative z-20">
+  <nav aria-label="Primary" class="border-b border-term-line bg-term-bg text-term-fg font-mono relative z-20">
     <div class="flex items-center justify-between px-5 md:px-10 py-[18px]">
       <NuxtLink to="/" class="tap-target flex items-baseline gap-[2px]">
         <span class="text-term-acc font-semibold">npts</span><span class="text-term-dim">.tech</span>
@@ -53,20 +52,20 @@ onBeforeUnmount(() => {
 
       <!-- Wide screens: links in a row -->
       <div class="hidden lg:flex items-center gap-7 text-[13px] text-term-mid">
-        <NuxtLink to="/" class="hover:text-term-acc">home</NuxtLink>
         <div ref="menu" class="relative">
           <button
             type="button"
             class="flex items-center gap-1 hover:text-term-acc"
             :class="{ 'text-term-acc': open }"
             :aria-expanded="open"
-            aria-haspopup="true"
+            aria-controls="who-menu"
             @click="open = !open"
           >
-            who are you? <span class="text-[10px]">{{ open ? '▲' : '▼' }}</span>
+            who are you? <span aria-hidden="true" class="text-[10px]">{{ open ? '▲' : '▼' }}</span>
           </button>
           <div
             v-if="open"
+            id="who-menu"
             class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[260px] border border-term-line bg-term-card shadow-lg"
           >
             <NuxtLink
@@ -80,7 +79,7 @@ onBeforeUnmount(() => {
             </NuxtLink>
           </div>
         </div>
-        <NuxtLink v-for="p in pages.slice(1)" :key="p.to" :to="p.to" class="hover:text-term-acc">{{ p.label }}</NuxtLink>
+        <NuxtLink v-for="p in pages" :key="p.to" :to="p.to" class="hover:text-term-acc">{{ p.label }}</NuxtLink>
       </div>
       <div class="hidden lg:flex items-center gap-[10px]">
         <NuxtLink to="/support" class="text-[13px] text-term-mid border border-term-rule px-[14px] py-[9px] hover:border-term-acc hover:text-term-acc">Request support</NuxtLink>
@@ -92,12 +91,13 @@ onBeforeUnmount(() => {
         <NuxtLink to="/donate" class="min-h-[44px] inline-flex items-center text-[13px] font-semibold text-term-bg bg-term-acc px-[14px] hover:bg-term-accHi">Donate</NuxtLink>
         <button
           type="button"
-          class="min-h-[44px] inline-flex items-center text-[13px] text-term-mid border border-term-rule px-[14px] hover:border-term-acc hover:text-term-acc"
+          class="min-h-[44px] inline-flex items-center gap-1 text-[13px] text-term-mid border border-term-rule px-[14px] hover:border-term-acc hover:text-term-acc"
           :aria-expanded="mobileOpen"
           aria-controls="mobile-menu"
           @click="mobileOpen = !mobileOpen"
         >
-          {{ mobileOpen ? 'close ✕' : 'menu ☰' }}
+          <span>{{ mobileOpen ? 'close' : 'menu' }}</span>
+          <span aria-hidden="true">{{ mobileOpen ? '✕' : '☰' }}</span>
         </button>
       </div>
     </div>

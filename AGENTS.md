@@ -47,7 +47,13 @@ All Vue components utilize standard HTML for their templates (`<template>`).
 - The project heavily relies on **Nuxt UI**.
 - Use Nuxt UI components where possible (e.g., `UCard`, `UButton`, `UHorizontalNavigation`, `UPopover`, `UVerticalNavigation`).
 
-### 4. Content Integration
+### 4. Headings and Shared Layout Components
+- Heading levels are fixed by component role: `PageHero` owns the route `h1`; `SectionHeading` owns `h2`; cards, rows, and team members own `h3`.
+- Never add `headingLevel`, `heading-level`, or `as` props to choose a heading tag. Do not use `<component :is>` for headings.
+- Use `EyebrowLabel` for decorative labels; it is never a heading.
+- Use `PageShell`, `PageHero`, `PageSection`, `SectionHeading`, `ActionLink`, `ActionButton`, `FeatureGrid`/`FeatureCard`, `FormField`, and `DownloadLink` instead of repeating layout/CTA/form markup in pages.
+
+### 5. Content Integration
 - Nuxt Content is used to render markdown files from the `content/` directory.
 
 ## 🚢 Deployment & CI/CD

@@ -27,13 +27,10 @@ defineProps<{
           <li v-for="(item, summaryIndex) in sheet.summary" :key="summaryIndex" v-html="renderFactSheetInline(item)"></li>
         </ul>
       </div>
-      <a
+      <DownloadLink
         v-if="!sheet.draft"
         :href="`/documents/files/fact-sheet/${sheet.slug}.pdf`"
-        target="_blank"
-        rel="noopener"
-        class="self-start md:self-center min-h-[44px] inline-flex items-center text-[13px] text-term-fg border border-term-rule px-4 shrink-0 hover:border-term-acc hover:text-term-acc"
-      >Download one-pager (PDF) →</a>
+      >Download one-pager (PDF) →</DownloadLink>
       <span v-else class="self-start md:self-center text-[13px] text-term-warn">Draft — PDF not published.</span>
     </div>
   </div>

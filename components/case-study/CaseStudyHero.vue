@@ -13,7 +13,7 @@ function formatDate(d: string) {
     <NuxtLink to="/case-studies" class="text-[13px] text-term-dim hover:text-term-acc tap-target">← All case studies</NuxtLink>
     <div class="flex flex-col md:flex-row md:items-end gap-10 mt-8">
       <div class="flex-1">
-        <SectionLabel class="mb-6">Case study · {{ partnerName }}</SectionLabel>
+        <EyebrowLabel class="mb-6">Case study · {{ partnerName }}</EyebrowLabel>
         <h1 class="text-[32px] md:text-[48px] leading-[1.1] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[26ch] text-pretty">{{ title }}</h1>
         <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">{{ summary }}</p>
         <p class="text-[13px] text-term-dim m-0 mt-6">
