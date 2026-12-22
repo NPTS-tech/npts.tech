@@ -83,4 +83,4 @@ At site-build time, `scripts/generator-documents.mjs` reads each non-fact-sheet 
 
 ### Program pages (future launch)
 
-There are no per-program pages yet; Program Sheets appear as rows on `/programs` and Info Sheets as rows on `/documents/info-sheets`. When SaaS program pages launch, `SaaS Platform Products` is the program page (`/programs/saas-platform-products`) and `Community Center Platform` is a product page or section under it, not a sibling program page.
+There are no per-program pages yet; Program Sheets appear as sections on `/programs` and Info Sheets as rows on `/documents/info-sheets`. When SaaS program pages launch, `SaaS Platform Products` is the program page (`/programs/saas-platform-products`) and `Community Center Platform` is a product page or section under it, not a sibling program page.

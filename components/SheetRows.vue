@@ -14,9 +14,8 @@ defineProps<{
   <div v-else class="border border-term-line">
     <div
       v-for="(sheet, index) in sheets"
-      :id="sheet.slug"
       :key="sheet.slug"
-      class="px-5 md:px-8 py-6 flex flex-col md:flex-row gap-4 md:gap-8 md:items-start hover:bg-term-card scroll-mt-6"
+      class="px-5 md:px-8 py-6 flex flex-col md:flex-row gap-4 md:gap-8 md:items-start hover:bg-term-card"
       :class="{ 'border-b border-term-line': index < sheets.length - 1 }"
     >
       <div class="flex-1">

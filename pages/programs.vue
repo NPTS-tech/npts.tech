@@ -1,5 +1,14 @@
 <script setup lang="ts">
-const programSheets = getFactSheets().filter((sheet) => sheet.category === 'Program Sheets')
+import { getFactSheets, renderFactSheetInline } from '~/utils/factSheets'
+
+const programSheets = getFactSheets()
+  .filter((sheet) => sheet.category === 'Program Sheets')
+  .map((sheet) => ({
+    ...sheet,
+    headline: sheet.summary[0] ?? sheet.title,
+    paragraphs: sheet.summary.slice(1, 3),
+    details: sheet.summary.slice(3),
+  }))
 
 usePageSeo({
   title: 'Programs: Hosting, long-term support, and internships',
@@ -14,9 +23,39 @@ usePageSeo({
       <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[26ch] text-pretty">Software that keeps working for nonprofits.</h1>
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[64ch] text-pretty">Nonprofits often rely on software built by student teams and volunteers, and it can stop working once the people who built it move on. NPTS hosts and supports that software for the long term, and gives students real-world experience along the way.</p>
     </div>
-    <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ PROGRAM SHEETS ]</div>
-      <SheetRows :sheets="programSheets" />
+    <div
+      v-for="sheet in programSheets"
+      :key="sheet.slug"
+      class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line"
+    >
+      <div class="flex items-baseline gap-3 mb-8">
+        <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em]">[ {{ sheet.title.toUpperCase() }} ]</div>
+        <span v-if="sheet.draft" class="text-xs text-term-warn">draft</span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16">
+        <div>
+          <h2 class="text-[26px] md:text-[30px] font-medium leading-[1.2] m-0 mb-5">{{ sheet.headline }}</h2>
+          <p
+            v-for="(paragraph, paragraphIndex) in sheet.paragraphs"
+            :key="paragraphIndex"
+            class="font-sans text-base leading-[1.65] text-term-mid m-0 mb-5"
+            v-html="renderFactSheetInline(paragraph)"
+          ></p>
+          <a
+            v-if="!sheet.draft"
+            :href="`/documents/files/fact-sheet/${sheet.slug}.pdf`"
+            target="_blank"
+            rel="noopener"
+            class="text-sm font-semibold text-term-bg bg-term-acc px-5 py-3 inline-block hover:bg-term-accHi"
+          >Download one-pager (PDF) →</a>
+          <span v-else class="text-[13px] text-term-warn">Draft — PDF not published.</span>
+        </div>
+        <div v-if="sheet.details.length" class="grid grid-cols-1 gap-px bg-term-line border border-term-line self-start">
+          <div v-for="(detail, detailIndex) in sheet.details" :key="detailIndex" class="bg-term-bg px-6 md:px-7 py-5">
+            <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid" v-html="renderFactSheetInline(detail)"></p>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
       <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ HOSTING &amp; LONG-TERM SUPPORT ]</div>
