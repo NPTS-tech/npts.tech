@@ -80,3 +80,7 @@ For each generator, every `data/*.yml` except `*.example.yml` is built. Publishe
 A data file may produce at most one published document; the build fails otherwise. It also fails when a published document has no `title`.
 
 At site-build time, `scripts/generator-documents.mjs` reads each non-fact-sheet generator's data through `virtual:documents` to build the `/documents` listings, so the site does not fetch a runtime manifest. Fact sheets use `scripts/fact-sheets.mjs` through `virtual:fact-sheets`. npts.tech lists only the generators registered in its `utils/documents.ts`, so a new generator also needs an entry there.
+
+### Program pages (future launch)
+
+There are no per-program pages yet; program sheets are planned as rows on `/programs`. When SaaS program pages launch, `SaaS Platform Products` is the program page (`/programs/saas-platform-products`) and `Community Center Platform` is a product page or section under it, not a sibling program page.
