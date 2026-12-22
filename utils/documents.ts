@@ -1,11 +1,21 @@
+import { generatorDocuments } from 'virtual:documents'
+
 // The documents library groups published files into four categories. Fact sheets
 // come from the fact-sheet generator and are grouped by sheet.category; the other
-// generators map one category to one generator directory in manifest.json.
+// generators map one category to one generator directory.
 export interface DocumentCategory {
   slug: string
   label: string
   description: string
   source: 'fact-sheet' | 'generator'
+}
+
+export interface PublishedDocument {
+  generator: string
+  path: string
+  title: string
+  year: number | null
+  url: string
 }
 
 export const documentCategories: DocumentCategory[] = [
@@ -37,4 +47,11 @@ export const documentCategories: DocumentCategory[] = [
 
 export function findDocumentCategory(slug: string): DocumentCategory | undefined {
   return documentCategories.find((category) => category.slug === slug)
+}
+
+export function getGeneratorDocuments(generator: string): PublishedDocument[] {
+  return generatorDocuments
+    .filter((doc) => doc.generator === generator)
+    .map((doc) => ({ ...doc, url: `/documents/files/${doc.path}` }))
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
 }

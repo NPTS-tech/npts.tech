@@ -47,7 +47,7 @@ jobs:
         run: pnpm run generate
         env:
           STRIPE_DONATION_LINK: ${{ vars.STRIPE_DONATION_LINK }}
-      - name: Build published PDFs and manifest
+      - name: Build published PDFs
         run: pnpm run build:docs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

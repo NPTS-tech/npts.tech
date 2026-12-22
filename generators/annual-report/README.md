@@ -19,7 +19,7 @@ pnpm --filter @npts/annual-report run sample
 pnpm --filter @npts/annual-report run build -- data/2026.yml --out-dir dist --html
 ```
 
-- `report.draft: true` stamps the cover and every page footer with `DRAFT — placeholder figures`. Set it to `false` once figures are final. Drafts are built locally but excluded from the publish manifest.
+- `report.draft: true` stamps the cover and every page footer with `DRAFT — placeholder figures`. Set it to `false` once figures are final. Drafts are built locally but excluded from the published site.
 - `--html` writes `npts-annual-report-<year>.html` beside the PDF.
 - The generator refuses to write a PDF if any page's content overflows. Trim the section or move overflow into the next page.
 - Playwright needs Chromium. Run `pnpm --filter @npts/pdf-kit exec playwright install chromium` from the repository root, or point `PLAYWRIGHT_BROWSERS_PATH` at an existing install. `CHROMIUM_EXECUTABLE` overrides the browser binary directly.

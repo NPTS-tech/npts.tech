@@ -23,9 +23,9 @@ The landing page for each sheet is generated from the same YAML by `npts.tech/pa
 
 | Key | What goes in it |
 |---|---|
-| `sheet.title` | Heading on page 1. Also the title in the site manifest. |
+| `sheet.title` | Heading on page 1. Also the title in the site listing. |
 | `sheet.category` | Heading in the website fact-sheets index: `Info Sheets` or `Program Sheets`. |
-| `sheet.draft` | `true` builds the PDF locally but keeps it out of the published manifest and website landing pages. |
+| `sheet.draft` | `true` builds the PDF locally but keeps it out of the published site tree and landing pages. |
 | `sheet.summary` | Bullets in the highlighted box under the title; also the skim shown on the landing page. |
 | `sheet.sections[]` | `heading`, optional `page` (1 or 2, default 1, no gaps), and ordered `blocks`. |
 | `blocks[]` | Exactly one key each: `p` (text), `bullets` (list), `steps` (numbered list), `table` (`columns`, `rows` of text cells, optional `widths` in percent), or `quote` (`text`, `by`). |

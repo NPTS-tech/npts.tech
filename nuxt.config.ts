@@ -2,6 +2,7 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { readFactSheets } from './scripts/fact-sheets.mjs'
+import { readGeneratorDocuments } from './scripts/generator-documents.mjs'
 
 // Pages left out of sitemap.xml (redirects).
 const SITEMAP_EXCLUDE = ['/services', '/documents/fact-sheet']
@@ -26,6 +27,22 @@ function factSheetsVirtualPlugin() {
   }
 }
 
+function generatorDocumentsVirtualPlugin() {
+  const virtualId = 'virtual:documents'
+  const resolvedId = `\0${virtualId}`
+
+  return {
+    name: 'npts-generator-documents-virtual',
+    resolveId(id: string) {
+      return id === virtualId ? resolvedId : undefined
+    },
+    async load(id: string) {
+      if (id !== resolvedId) return
+      return `export const generatorDocuments = ${JSON.stringify(await readGeneratorDocuments())}`
+    },
+  }
+}
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
   colorMode: {
@@ -36,7 +53,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       stripeDonationLink: process.env.STRIPE_DONATION_LINK || 'https://donate.stripe.com/aFacN50j55vF9lt1Zk04800',
-      documentsManifestUrl: '/documents/files/manifest.json',
     }
   },
   postcss: {
@@ -49,7 +65,7 @@ export default defineNuxtConfig({
     { path: '~/components', pathPrefix: false },
   ],
   vite: {
-    plugins: [factSheetsVirtualPlugin()],
+    plugins: [factSheetsVirtualPlugin(), generatorDocumentsVirtualPlugin()],
   },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },

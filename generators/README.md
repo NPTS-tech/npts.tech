@@ -12,9 +12,9 @@ The repository is public. Everything it produces (annual reports, budget request
 | `budget-request/` | Budget request generator (`@npts/budget-request`). |
 | `fact-sheet/` | Fact sheet generator (`@npts/fact-sheet`), one PDF per data file. |
 | `packages/pdf-kit/` | Shared YAML loading, validation, font embedding, Playwright rendering, overflow checks, and CLI. |
-| `scripts/build-site.mjs` | Builds every publishable PDF into an output directory (the website workflow uses `.output/public/documents/files`) and writes `manifest.json`. |
+| `scripts/build-site.mjs` | Builds every publishable PDF into an output directory (the website workflow uses `.output/public/documents/files`). |
 | `facts.yml` | Every reach figure, price, rate, and case-study figure, referenced from data files as `{{key}}`. |
-| `../.github/workflows/pages.yml` | Builds the Nuxt site, then runs `pnpm run build:docs` to add the PDFs and manifest to the Pages artifact. |
+| `../.github/workflows/pages.yml` | Builds the Nuxt site, then runs `pnpm run build:docs` to add the PDFs to the Pages artifact. |
 
 ## Content workflow
 
@@ -25,7 +25,7 @@ Updates are made by hand, so a person reads every change before it is published:
 1. Read the relevant Notion pages.
 2. Edit the document's `data/*.yml`, or `facts.yml` for a figure used across documents.
 3. Build locally (`pnpm --filter @npts/<generator> run build -- data/<file>.yml`) and read the PDF.
-4. Push to `main`. The Pages workflow republishes every PDF, and npts.tech lists them from the manifest.
+4. Push to `main`. The Pages workflow republishes every PDF, and npts.tech lists documents from the generator data at site-build time.
 
 There is no automatic sync from Notion.
 
@@ -39,7 +39,7 @@ Each generator owns its content and presentation:
 - `src/generate.mjs` — thin CLI wrapper around `@npts/pdf-kit`'s `runCli`.
 - `dist/` — generated PDFs and optional HTML. Ignored by git.
 
-`documents(data)` returns one or more `{ name, title, year, html, publish }` entries. `name` is the local output basename. `title` (required when published) and `year` (optional) are copied into the site manifest. `publish: false` builds locally but keeps the PDF off the site; drafts use it.
+`documents(data)` returns one or more `{ name, title, year, html, publish }` entries. `name` is the local output basename. `title` (required when published) and `year` (optional) are used in the site document listing. `publish: false` builds locally but keeps the PDF off the site; drafts use it.
 
 ### Shared facts
 
@@ -75,29 +75,8 @@ No workspace or CI file edits are required: `pnpm-workspace.yaml` includes top-l
 
 The website workflow at `../.github/workflows/pages.yml` builds the Nuxt site, then runs `pnpm run build:docs` from the `npts.tech` root. That command runs `scripts/build-site.mjs --out-dir .output/public/documents/files`.
 
-For each generator, every `data/*.yml` except `*.example.yml` is built. Published output is copied to `.output/public/documents/files/<generator-id>/<data-file-stem>.pdf` and served at `https://npts.tech/documents/files/<generator-id>/<data-file-stem>.pdf`; the manifest is served at `https://npts.tech/documents/files/manifest.json`. A fact sheet with `sheet.draft: true` builds into its generator `dist/` but is skipped from the published manifest and site tree.
+For each generator, every `data/*.yml` except `*.example.yml` is built. Published output is copied to `.output/public/documents/files/<generator-id>/<data-file-stem>.pdf` and served at `https://npts.tech/documents/files/<generator-id>/<data-file-stem>.pdf`. A fact sheet with `sheet.draft: true` builds into its generator `dist/` but is skipped from the published site tree.
 
 A data file may produce at most one published document; the build fails otherwise. It also fails when a published document has no `title`.
 
-### Manifest
-
-npts.tech reads `/documents/files/manifest.json` in the browser to list documents on `/documents` and `/documents/<generator-id>`. `path` is relative to the manifest URL. npts.tech lists only the generators registered in its `utils/documents.ts`, so a new generator also needs an entry there.
-
-```json
-{
-  "version": 1,
-  "generatedAt": "2026-12-19T17:00:00.000Z",
-  "commit": "<git sha>",
-  "documents": [
-    {
-      "generator": "budget-request",
-      "path": "budget-request/2027.pdf",
-      "title": "NPTS Budget Request 2027",
-      "year": 2027,
-      "bytes": 123456
-    }
-  ]
-}
-```
-
-`documents` is sorted by generator, then path. `year` is `null` when the generator does not set one. A breaking change to the shape bumps `version`.
+At site-build time, `scripts/generator-documents.mjs` reads each non-fact-sheet generator's data through `virtual:documents` to build the `/documents` listings, so the site does not fetch a runtime manifest. Fact sheets use `scripts/fact-sheets.mjs` through `virtual:fact-sheets`. npts.tech lists only the generators registered in its `utils/documents.ts`, so a new generator also needs an entry there.

@@ -6,8 +6,7 @@ if (!found) {
 }
 const category = found
 
-const { data, pending, error } = useDocumentManifest()
-const documents = computed(() => data.value.filter((doc) => doc.generator === category.slug))
+const documents = category.source === 'generator' ? getGeneratorDocuments(category.slug) : []
 const sheets = computed(() => category.source === 'fact-sheet'
   ? getFactSheets().filter((sheet) => sheet.category === category.label)
   : [])
@@ -27,7 +26,7 @@ usePageSeo({ title: category.label, description: category.description })
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px]">
       <FactSheetGrid v-if="category.source === 'fact-sheet'" :sheets="sheets" />
-      <DocumentList v-else :documents="documents" :pending="pending" :error="error" />
+      <DocumentList v-else :documents="documents" />
     </div>
   </div>
 </template>

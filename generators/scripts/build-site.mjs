@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Build every publishable PDF into site/ and write site/manifest.json.
+ * Build every publishable PDF into an output directory.
  *
- * Each published document lands at site/<generator-id>/<data-file-stem>.pdf,
+ * Each published document lands at <out-dir>/<generator-id>/<data-file-stem>.pdf,
  * so data/2027.yml in annual-report/ is served as annual-report/2027.pdf.
  *
  * Usage:
@@ -15,7 +15,6 @@ import { buildGenerator } from '@npts/pdf-kit';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RESERVED_DIRS = new Set(['node_modules', 'packages', 'scripts', 'site']);
-const MANIFEST_VERSION = 1;
 
 function parseArgs(argv) {
   const args = { outDir: path.join(ROOT, 'site'), help: false };
@@ -63,7 +62,7 @@ async function main() {
   fs.rmSync(args.outDir, { recursive: true, force: true });
   fs.mkdirSync(args.outDir, { recursive: true });
 
-  const documents = [];
+  let built = 0;
   for (const generator of discoverGenerators()) {
     const { default: config } = await import(pathToFileURL(generator.configPath).href);
     for (const dataFile of publishableDataFiles(generator.dir)) {
@@ -89,27 +88,11 @@ async function main() {
       const target = path.join(args.outDir, sitePath);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.copyFileSync(result.pdfPath, target);
-      documents.push({
-        generator: generator.id,
-        path: sitePath,
-        title: result.title,
-        year: result.year ?? null,
-        bytes: fs.statSync(target).size,
-      });
+      built += 1;
     }
   }
 
-  const manifest = {
-    version: MANIFEST_VERSION,
-    generatedAt: new Date().toISOString(),
-    commit: process.env.GITHUB_SHA || null,
-    documents,
-  };
-  const manifestPath = path.join(args.outDir, 'manifest.json');
-  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(
-    `Wrote ${path.relative(process.cwd(), manifestPath)} (${documents.length} PDF${documents.length === 1 ? '' : 's'})`,
-  );
+  console.log(`Built ${built} published PDF${built === 1 ? '' : 's'} into ${path.relative(process.cwd(), args.outDir)}`);
 }
 
 main().catch((err) => {

@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const { data, pending, error } = useDocumentManifest()
-
-function byGenerator(generator: string) {
-  return data.value.filter((doc) => doc.generator === generator)
-}
-
 function factSheetsFor(category: string) {
   return getFactSheets().filter((sheet) => sheet.category === category)
 }
@@ -28,7 +22,7 @@ usePageSeo({
         <p class="font-sans text-sm text-term-dim m-0 max-w-[62ch] md:text-right">{{ category.description }}</p>
       </div>
       <FactSheetGrid v-if="category.source === 'fact-sheet'" :sheets="factSheetsFor(category.label)" />
-      <DocumentList v-else :documents="byGenerator(category.slug)" :pending="pending" :error="error" />
+      <DocumentList v-else :documents="getGeneratorDocuments(category.slug)" />
     </div>
   </div>
 </template>
