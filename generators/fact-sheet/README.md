@@ -14,7 +14,7 @@ pnpm --filter @npts/fact-sheet run build -- data/for-funders.yml --out-dir dist 
 
 The PDF is written to `generators/fact-sheet/dist/npts-<title-slug>.pdf`. On the site it is published as `/documents/files/fact-sheet/<data-file-stem>.pdf`, e.g. `/documents/files/fact-sheet/for-funders.pdf`.
 
-The skim for each sheet is rendered from the same YAML by `npts.tech`: all sheets appear as PDF rows in `/documents`, and Program Sheets also appear as sections on `/programs`. `sheet.summary` is the skim and the PDF carries the full sections. `/fact-sheets` redirects to `/documents`, and `/fact-sheets/<slug>` redirects to the matching program section or info-sheet row.
+The skim for each sheet is rendered from the same YAML by `npts.tech`: all sheets appear as PDF rows in `/documents`, and Program Sheets also appear as sections on `/programs`. `sheet.summary` is the skim and the PDF carries the full sections. `/fact-sheets` redirects to `/documents`.
 
 - A sheet is at most two US Letter pages. The generator refuses to write a PDF when content overflows a page; trim it or move a section to page 2.
 - The page header (`NON-PROFIT TECHNICAL SUPPORT · FACT SHEET`) and footer (`NPTS · npts.tech · info@npts.tech`, page count) are fixed in `src/template.mjs`, so every sheet carries the same contact.

@@ -25,9 +25,8 @@ usePageSeo({
     </div>
     <div
       v-for="sheet in programSheets"
-      :id="sheet.slug"
       :key="sheet.slug"
-      class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line scroll-mt-6"
+      class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line"
     >
       <div class="flex items-baseline gap-3 mb-8">
         <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em]">[ {{ sheet.title.toUpperCase() }} ]</div>
