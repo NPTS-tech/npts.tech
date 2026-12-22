@@ -24,12 +24,14 @@ export function useDocumentManifest() {
   return useAsyncData(
     'documents-manifest',
     async () => {
-      const manifest = await $fetch<DocumentManifest>(manifestUrl)
+      const base = import.meta.client ? window.location.origin : SITE
+      const absoluteManifestUrl = new URL(manifestUrl, base).href
+      const manifest = await $fetch<DocumentManifest>(absoluteManifestUrl)
       if (manifest.version !== SUPPORTED_MANIFEST_VERSION) {
         throw new Error(`Unsupported documents manifest version ${manifest.version}`)
       }
       return manifest.documents
-        .map((doc) => ({ ...doc, url: new URL(doc.path, manifestUrl).href }))
+        .map((doc) => ({ ...doc, url: new URL(doc.path, absoluteManifestUrl).href }))
         .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
     },
     { server: false, default: () => [] as PublishedDocument[] },

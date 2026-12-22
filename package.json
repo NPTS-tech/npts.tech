@@ -5,11 +5,13 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
+    "build:docs": "node generators/scripts/build-site.mjs --out-dir .output/public/documents/files",
     "preview": "nuxt preview"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.13",
-    "nuxt": "^3.12.3"
+    "nuxt": "^3.12.3",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@nuxt/ui": "^2.14.2",

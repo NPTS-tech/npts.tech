@@ -1,0 +1,53 @@
+# NPTS fact sheet: ELP Coordination & Advocacy (draft).
+#
+# Run from the repository root:
+#   pnpm --filter @npts/fact-sheet run build -- data/elp-coordination.yml
+
+sheet:
+  title: "ELP Coordination & Advocacy"
+  category: "Program Sheets"
+  draft: true
+  summary:
+    - "Experiential learning programs (ELPs) put student teams on real projects for outside organizations. UTDesign EPICS is the one NPTS works with today."
+    - "The ELP owns the course, the credit, and the first build. NPTS owns what happens after the term ends."
+    - "An EPICS project costs a nonprofit partner nothing. NPTS bills only for a managed student team, which the partner opts into."
+    - "For the programs themselves, NPTS offers shared process standards, mentorship support, consulting, and convening."
+    - "This program is staffed by NPTS employees and carries no interns."
+  sections:
+    - heading: "How an ELP and NPTS divide the work"
+      blocks:
+        - table:
+            columns: ["Dimension", "Experiential learning program", "NPTS"]
+            widths: [20, 40, 40]
+            rows:
+              - ["What it is", "An academic program inside an institution", "A nonprofit support organization"]
+              - ["Who does the work", "Students enrolled for credit", "Paid staff, interns, and volunteers"]
+              - ["Horizon", "One term", "Indefinite"]
+              - ["Deliverable", "A scoped, built project", "Maintenance, infrastructure, continuity"]
+              - ["What it optimizes", "Student learning", "That the partner's system still works next year"]
+        - p: "NPTS works with UTDesign EPICS. It is not part of UT Dallas."
+    - heading: "For a nonprofit partner"
+      blocks:
+        - bullets:
+            - "**The build:** a student team scopes and builds the project in semester cycles, with faculty oversight. A finished product often takes more than one semester."
+            - "**The cost:** none for the EPICS project itself."
+            - "**The handoff:** when the project ships or the term ends, the repository, hosting, credentials, and documentation transfer to NPTS, which hosts and maintains it."
+            - "**Managed student team:** an opt-in service. An NPTS mentor acts as the partner's product owner for the project: writes requirements, sets priorities, accepts work, and is the team's regular contact. The load is about 2 hours a week while the course is in session, billed per semester at the development rate. It is pool-covered for partners under {{free_tier_limit}}."
+    - heading: "For an experiential learning program"
+      page: 2
+      blocks:
+        - table:
+            columns: ["Area", "What NPTS does"]
+            widths: [30, 70]
+            rows:
+              - ["Process standardization", "Shared standards for project intake, scoping, delivery, review, and handoff, which programs adopt instead of reinventing"]
+              - ["Mentorship support", "Mentor training, shared materials, and a bench of experienced mentors for programs short of their own"]
+              - ["Consulting", "Advice on launching a new program or restarting a stalled one, delivered as a written recommendation"]
+              - ["National convening", "Coordinating conferences where programs, institutions, and partners meet"]
+    - heading: "Boundaries"
+      page: 2
+      blocks:
+        - bullets:
+            - "The ELP and NPTS do not approach the same donor or prospective partner independently."
+            - "ELP faculty and mentors nominate students into NPTS. They do not staff it, and an ELP's mentors are its own."
+            - "While a course runs, the ELP owns the partner conversation. After handoff, NPTS does."

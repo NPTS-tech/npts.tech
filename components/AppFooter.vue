@@ -22,8 +22,8 @@
         <div class="text-term-fg mb-1">Documents</div>
         <NuxtLink
           v-for="category in documentCategories"
-          :key="category.generator"
-          :to="`/documents/${category.generator}`"
+          :key="category.slug"
+          :to="`/documents/${category.slug}`"
           class="hover:text-term-acc block py-1 md:py-0"
         >{{ category.label }}</NuxtLink>
       </div>
