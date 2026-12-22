@@ -1,0 +1,54 @@
+# NPTS fact sheet: IT Support (draft).
+#
+# Run from the repository root:
+#   pnpm --filter @npts/fact-sheet run build -- data/it-support.yml
+
+sheet:
+  title: "IT Support"
+  category: "Program Sheets"
+  draft: true
+  summary:
+    - "Hands-on IT administration for a nonprofit that has no IT function of its own."
+    - "Covers accounts and email, domains and DNS, vendors and subscriptions, break/fix, and the records behind them."
+    - "Delivered by NPTS personnel under mentor oversight, with access granted per engagement."
+    - "Billed hourly: donor-funded under {{free_tier_limit}} in annual revenue, then {{it_rate_band_1}} to {{it_rate_band_5}} an hour."
+  sections:
+    - heading: "What it covers"
+      blocks:
+        - table:
+            columns: ["Area", "Work"]
+            widths: [30, 70]
+            rows:
+              - ["Identity and accounts", "Google Workspace or Microsoft 365, shared mailboxes, creating and removing staff accounts, password manager rollout, MFA"]
+              - ["Domain, DNS, and hosting", "Renewal calendar, ownership records, DNS changes, backups and restore checks, basic security hygiene"]
+              - ["Vendors and SaaS", "What the partner pays for, who owns each account, renewals, and removing access when staff leave"]
+              - ["Break/fix", "A request path for routine failures, triaged and either resolved or escalated"]
+              - ["Records", "The partner's systems inventory and access map, kept current"]
+    - heading: "What it is not"
+      blocks:
+        - bullets:
+            - "Software development. Fixing a bug or building a feature is project work."
+            - "Strategy. Platform choices, roadmaps, and vendor selection belong to the Fractional CTO program."
+            - "24/7 on-call. Response expectations are set per agreement."
+            - "Legal or compliance advice. Risks are flagged, and the partner owns its compliance decisions."
+    - heading: "Who does the work"
+      blocks:
+        - p: "Participants are paid at intern level. Access to partner systems and credentials requires staff-level oversight, is granted per engagement at least privilege, and is revoked when the engagement ends."
+    - heading: "How it fits with the other programs"
+      blocks:
+        - bullets:
+            - "**Fractional CTO** decides strategy, the roadmap, and vendors. IT Support carries out the day-to-day."
+            - "**Software Development** builds and maintains software. IT Support does not write code."
+    - heading: "What it costs"
+      page: 2
+      blocks:
+        - table:
+            columns: ["Partner annual revenue", "IT support rate"]
+            widths: [60, 40]
+            rows:
+              - ["Under {{free_tier_limit}}", "Donor-funded"]
+              - ["{{free_tier_limit}} to under {{band_2_from}}", "{{it_rate_band_1}}/hr"]
+              - ["{{band_2_from}} to under {{band_3_from}}", "{{it_rate_band_2}}/hr"]
+              - ["{{band_3_from}} to under {{band_4_from}}", "{{it_rate_band_3}}/hr"]
+              - ["{{band_4_from}} to under {{band_5_from}}", "{{it_rate_band_4}}/hr"]
+              - ["{{band_5_from}} and up", "{{it_rate_band_5}}/hr"]

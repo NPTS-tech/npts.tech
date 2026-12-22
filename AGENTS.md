@@ -27,8 +27,9 @@ This document outlines the essential conventions, commands, and patterns to help
 - `/content`: Markdown files (`.md`) used by the Nuxt Content module (e.g., `story.md`, `contact.md`, `programs.md`).
 - `/public/img`: Static assets like logos and hero images.
 - `/assets`: Global CSS (like `main.css`).
-- `/pages/documents`: `/documents` and `/documents/<generator>` list the PDFs published by the `npts-tech/generators` repo. The browser fetches `https://npts-tech.github.io/generators/manifest.json` (`runtimeConfig.public.documentsManifestUrl`) through `composables/useDocumentManifest.ts`, so a new PDF shows up without rebuilding this site.
-- `/utils/documents.ts`: one category per generator (label, description). The nav, footer, and `/documents` pages are built from it. A new generator needs an entry here before its documents appear; build-time prerendering finds the category pages through the footer links.
+- `/pages/documents`: `/documents` and `/documents/<category>` list the PDFs published from the `generators/` workspace. Document metadata is read at build time through `virtual:documents` (`scripts/generator-documents.mjs`) and `virtual:fact-sheets` (`scripts/fact-sheets.mjs`). `pnpm run build:docs` builds the PDFs into `.output/public/documents/files/`.
+- `/utils/documents.ts`: the four document categories (Info Sheets, Program Sheets, Annual Reports, Budget Requests). The nav, footer, and `/documents` pages are built from it. A new generator needs an entry here before its documents appear; build-time prerendering finds the category pages through the footer links.
+- `/components/SheetRows.vue`: skim-and-PDF rows generated from `generators/fact-sheet/data/*.yml` through the `virtual:fact-sheets` Vite plugin in `nuxt.config.ts` and `scripts/fact-sheets.mjs`. Program Sheets render on `/programs`; Info Sheets render on `/documents/info-sheets`. `/fact-sheets/<slug>` redirects to the matching row. Published sheets are statically generated; sheets with `sheet.draft: true` are visible in dev only and excluded from the production bundle.
 
 ## ✍️ Code Patterns & Conventions
 

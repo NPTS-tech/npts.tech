@@ -1,9 +1,64 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { readFactSheets } from './scripts/fact-sheets.mjs'
+import { readGeneratorDocuments } from './scripts/generator-documents.mjs'
+
+const publishedFactSheets = readFactSheets()
+const factSheetRedirects = Object.fromEntries(
+  publishedFactSheets.map((sheet) => [
+    `/fact-sheets/${sheet.slug}`,
+    {
+      redirect: sheet.category === 'Program Sheets'
+        ? `/programs#${sheet.slug}`
+        : `/documents/info-sheets#${sheet.slug}`,
+    },
+  ]),
+)
 
 // Pages left out of sitemap.xml (redirects).
-const SITEMAP_EXCLUDE = ['/services']
+const SITEMAP_EXCLUDE = [
+  '/services',
+  '/documents/fact-sheet',
+  '/fact-sheets',
+  ...Object.keys(factSheetRedirects),
+]
+
+function factSheetsVirtualPlugin() {
+  const virtualId = 'virtual:fact-sheets'
+  const resolvedId = `\0${virtualId}`
+  let includeDrafts = false
+
+  return {
+    name: 'npts-fact-sheets-virtual',
+    configResolved(config: { command: string }) {
+      includeDrafts = config.command === 'serve'
+    },
+    resolveId(id: string) {
+      return id === virtualId ? resolvedId : undefined
+    },
+    load(id: string) {
+      if (id !== resolvedId) return
+      return `export const factSheets = ${JSON.stringify(readFactSheets({ includeDrafts }))}`
+    },
+  }
+}
+
+function generatorDocumentsVirtualPlugin() {
+  const virtualId = 'virtual:documents'
+  const resolvedId = `\0${virtualId}`
+
+  return {
+    name: 'npts-generator-documents-virtual',
+    resolveId(id: string) {
+      return id === virtualId ? resolvedId : undefined
+    },
+    async load(id: string) {
+      if (id !== resolvedId) return
+      return `export const generatorDocuments = ${JSON.stringify(await readGeneratorDocuments())}`
+    },
+  }
+}
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
@@ -15,7 +70,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       stripeDonationLink: process.env.STRIPE_DONATION_LINK || 'https://donate.stripe.com/aFacN50j55vF9lt1Zk04800',
-      documentsManifestUrl: 'https://npts-tech.github.io/generators/manifest.json',
     }
   },
   postcss: {
@@ -27,6 +81,9 @@ export default defineNuxtConfig({
   components: [
     { path: '~/components', pathPrefix: false },
   ],
+  vite: {
+    plugins: [factSheetsVirtualPlugin(), generatorDocumentsVirtualPlugin()],
+  },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
@@ -43,9 +100,14 @@ export default defineNuxtConfig({
       ],
     },
   },
+  routeRules: {
+    '/documents/fact-sheet': { redirect: '/documents' },
+    '/fact-sheets': { redirect: '/documents' },
+    ...factSheetRedirects,
+  },
   nitro: {
     prerender: {
-      routes: ['/'],
+      routes: ['/', '/documents/fact-sheet', '/fact-sheets', ...Object.keys(factSheetRedirects)],
     },
   },
   hooks: {

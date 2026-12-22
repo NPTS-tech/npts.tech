@@ -1,0 +1,57 @@
+# NPTS fact sheet: For Students.
+#
+# Run from the repository root:
+#   pnpm --filter @npts/fact-sheet run build -- data/for-students.yml
+
+sheet:
+  title: "For Students"
+  category: "Info Sheets"
+  summary:
+    - "Get paid to build software a nonprofit depends on: {{intern_hourly_rate}} an hour, 10 or 20 hours a week."
+    - "A mentor reviews every pull request and meets with you every week."
+    - "Your work is open source, so it is public and yours to show."
+    - "There is a path up. The Junior CTO track puts you in the room with executive directors."
+    - "You get in by nomination from EPICS faculty or an NPTS mentor, and you start with a volunteer term."
+  sections:
+    - heading: "This isn't coursework"
+      blocks:
+        - p: "Most student engineering work gets graded and thrown away. At Non-Profit Technical Support (NPTS), interns build and maintain the software nonprofits run their operations on: inventory systems, intake tools, and the things replacing spreadsheets that were never meant to hold an organization together. For Comet Cupboard, an on-campus food pantry, students built an inventory system that grew into remote ordering. People use it to get food."
+    - heading: "What you'll do"
+      blocks:
+        - bullets:
+            - "Gather requirements from a real partner, design a solution, ship it, and maintain it."
+            - "Work on partner projects, NPTS's own tools, or both."
+            - "Sit in on partner meetings your mentor leads at first, and then lead them yourself."
+            - "Write documentation that other people rely on."
+    - heading: "What you get"
+      blocks:
+        - bullets:
+            - "**A real wage:** {{intern_hourly_rate}} an hour as a W-2 employee, for 10 or 20 hours a week."
+            - "**A mentor who is also your manager:** 1–2 hours a week on code quality, architecture, and design, plus review of every pull request."
+            - "**Work you can show:** everything is open source under the MIT license, so your contributions are public and permanent."
+            - "**Continuity:** you can renew across terms and work year-round."
+            - "**Connections:** networking events with partners, companies, and the wider community."
+    - heading: "The leadership track"
+      page: 2
+      blocks:
+        - p: "As a Junior CTO you are paired with an experienced lead CTO and assigned to nonprofit partners. You learn their systems, map what they have, draft the roadmap, and write the recommendations. It pays the same {{intern_hourly_rate}} an hour as every other intern role."
+    - heading: "Who we're looking for"
+      page: 2
+      blocks:
+        - bullets:
+            - "EPCS 2200 with a faculty or mentor recommendation, EPCS 3200, and sophomore standing. The course and standing requirements can be waived for experience."
+            - "Follow-through: you ship what you committed to without being chased."
+            - "Initiative and communication: you ask the unblocking question early and raise bad news before the deadline."
+            - "Patience with partners, who are often small teams under strain."
+    - heading: "How to get in"
+      page: 2
+      blocks:
+        - steps:
+            - "**Nomination.** An EPICS professor or mentor, or an NPTS mentor, nominates you with a note on what they have seen you build. There is no open application."
+            - "**A volunteer term.** You join unpaid, with no fixed hours, on mentored work for at least one full term."
+            - "**Sign-off.** Your mentor and a program manager review that term. On approval you become a paid intern."
+        - p: "Nominations are accepted on a rolling basis, and placement depends on a mentor being available. International students need work authorization, such as CPT or OPT, in place before their first paid hour."
+    - heading: "How you'll work"
+      page: 2
+      blocks:
+        - p: "Remote and asynchronous by default, on your own computer. On-site work happens only when a partner engagement requires it, and you are told before you accept the placement."

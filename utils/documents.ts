@@ -1,30 +1,57 @@
-// One entry per generator in npts-tech/generators. `generator` is the generator's
-// directory name, which is also its folder on the documents site and the
-// `generator` field in manifest.json.
+import { generatorDocuments } from 'virtual:documents'
+
+// The documents library groups published files into four categories. Fact sheets
+// come from the fact-sheet generator and are grouped by sheet.category; the other
+// generators map one category to one generator directory.
 export interface DocumentCategory {
-  generator: string
+  slug: string
   label: string
   description: string
+  source: 'fact-sheet' | 'generator'
+}
+
+export interface PublishedDocument {
+  generator: string
+  path: string
+  title: string
+  year: number | null
+  url: string
 }
 
 export const documentCategories: DocumentCategory[] = [
   {
-    generator: 'annual-report',
-    label: 'Annual reports',
+    slug: 'info-sheets',
+    label: 'Info Sheets',
+    description: 'Short overviews for nonprofits, funders, and students.',
+    source: 'fact-sheet',
+  },
+  {
+    slug: 'program-sheets',
+    label: 'Program Sheets',
+    description: 'One-page overviews of NPTS programs and products.',
+    source: 'fact-sheet',
+  },
+  {
+    slug: 'annual-report',
+    label: 'Annual Reports',
     description: 'What we kept online, who we worked with, and where the money went. Published each year after the Form 990 is filed.',
+    source: 'generator',
   },
   {
-    generator: 'budget-request',
-    label: 'Budget requests',
+    slug: 'budget-request',
+    label: 'Budget Requests',
     description: 'The work we plan for the coming year, what it costs, and what we are asking funders to cover.',
-  },
-  {
-    generator: 'fact-sheet',
-    label: 'Fact sheets',
-    description: 'Short overviews of our services and programs, for nonprofits and funders.',
+    source: 'generator',
   },
 ]
 
-export function findDocumentCategory(generator: string): DocumentCategory | undefined {
-  return documentCategories.find((category) => category.generator === generator)
+export function findDocumentCategory(slug: string): DocumentCategory | undefined {
+  return documentCategories.find((category) => category.slug === slug)
+}
+
+export function getGeneratorDocuments(generator: string): PublishedDocument[] {
+  return generatorDocuments
+    .filter((doc) => doc.generator === generator)
+    .map((doc) => ({ ...doc, url: `/documents/files/${doc.path}` }))
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
 }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const programSheets = getFactSheets().filter((sheet) => sheet.category === 'Program Sheets')
+
 usePageSeo({
   title: 'Programs: Hosting, long-term support, and internships',
   description: 'NPTS hosts and supports software built for nonprofits by student teams and volunteers, and offers internships and volunteer roles with real production experience.',
@@ -11,6 +13,10 @@ usePageSeo({
       <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ PROGRAMS ]</div>
       <h1 class="text-[34px] md:text-[52px] leading-[1.08] font-medium m-0 mb-6 -tracking-[0.02em] max-w-[26ch] text-pretty">Software that keeps working for nonprofits.</h1>
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[64ch] text-pretty">Nonprofits often rely on software built by student teams and volunteers, and it can stop working once the people who built it move on. NPTS hosts and supports that software for the long term, and gives students real-world experience along the way.</p>
+    </div>
+    <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
+      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ PROGRAM SHEETS ]</div>
+      <SheetRows :sheets="programSheets" />
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
       <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ HOSTING &amp; LONG-TERM SUPPORT ]</div>

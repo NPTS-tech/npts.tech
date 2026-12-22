@@ -34,16 +34,21 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - uses: pnpm/action-setup@v2.1.0
+          node-version: "22"
+          cache: pnpm
+      - uses: pnpm/action-setup@v4
         with:
-          version: "latest"
+          version: 11.29.1
       - name: Install dependencies
         run: pnpm i --no-frozen-lockfile
+      - name: Install Chromium
+        run: pnpm --filter @npts/pdf-kit exec playwright install --with-deps chromium
       - name: Static HTML export with Nuxt
         run: pnpm run generate
         env:
           STRIPE_DONATION_LINK: ${{ vars.STRIPE_DONATION_LINK }}
+      - name: Build published PDFs
+        run: pnpm run build:docs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
