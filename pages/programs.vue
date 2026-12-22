@@ -68,15 +68,15 @@ usePageSeo({
         </div>
         <div class="grid grid-cols-1 gap-px bg-term-line border border-term-line self-start">
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">Application hosting</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">Application hosting</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">A stable home for the software, so it stays online for staff and the people they serve.</p>
           </div>
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">Ongoing maintenance</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">Ongoing maintenance</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">Fixes and updates after launch, so each application stays reliable and in use.</p>
           </div>
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">A team you can reach</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">A team you can reach</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">A responsive team that supports you every step of the way and explains the technical side in plain language.</p>
           </div>
         </div>
@@ -92,15 +92,15 @@ usePageSeo({
         </div>
         <div class="grid grid-cols-1 gap-px bg-term-line border border-term-line self-start">
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">Real production experience</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">Real production experience</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">Work on systems with real users and real consequences — not a sandbox exercise.</p>
           </div>
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">Leadership practice</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">Leadership practice</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">Mentor students on active projects. Running a review is a skill you can't fake later.</p>
           </div>
           <div class="bg-term-bg px-6 md:px-7 py-5">
-            <h4 class="m-0 mb-2 text-[15px] font-semibold">Work that serves the community</h4>
+            <h3 class="m-0 mb-2 text-[15px] font-semibold">Work that serves the community</h3>
             <p class="font-sans m-0 text-sm leading-[1.6] text-term-mid">The software you maintain keeps nonprofits running, and you'll leave with shipped work you can point to.</p>
           </div>
         </div>

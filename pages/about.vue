@@ -16,39 +16,39 @@ usePageSeo({
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
       <div>
-        <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ OUR MISSION ]</div>
+        <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ OUR MISSION ]</h2>
         <p class="font-sans text-base leading-[1.7] text-term-mid m-0">Our mission is to make sure nonprofits have the technology they need. We build, host, and support the software they rely on, so their teams spend less time on manual work and more on the people they serve.</p>
       </div>
       <div>
-        <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ OUR STORY ]</div>
+        <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-6">[ OUR STORY ]</h2>
         <p class="font-sans text-base leading-[1.7] text-term-mid m-0 mb-4">NPTS was founded in 2024 by three friends who met through <a href="https://epics.utdallas.edu" class="text-term-acc border-b border-term-acc/40 tap-target">UTDesign EPICS</a>. While mentoring student teams building software for local nonprofits, they saw a gap: once a semester ended, no one was left to host and maintain what the students built. NPTS was created to fill that gap.</p>
         <p class="font-sans text-base leading-[1.7] text-term-mid m-0">Today, we support partner nonprofits across North Texas, and most of our volunteers came up through the same experiential learning programs.</p>
       </div>
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ BOARD OF DIRECTORS ]</div>
+      <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ BOARD OF DIRECTORS ]</h2>
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         <TeamCard v-for="m in team" :key="m.name" :member="m" />
       </div>
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ HOW WE HELP NONPROFITS ]</div>
+      <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-8">[ HOW WE HELP NONPROFITS ]</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-term-line border border-term-line">
         <div class="bg-term-bg px-7 py-6">
           <div class="flex justify-between items-baseline gap-4 mb-2">
-            <h4 class="m-0 text-[15px] font-semibold">Application hosting</h4>
+            <h3 class="m-0 text-[15px] font-semibold">Application hosting</h3>
           </div>
           <p class="font-sans m-0 text-sm leading-[1.65] text-term-mid">Hosting for custom software built for nonprofits by experiential learning programs such as UTDesign EPICS.</p>
         </div>
         <div class="bg-term-bg px-7 py-6">
           <div class="flex justify-between items-baseline gap-4 mb-2">
-            <h4 class="m-0 text-[15px] font-semibold">Long-term support</h4>
+            <h3 class="m-0 text-[15px] font-semibold">Long-term support</h3>
           </div>
           <p class="font-sans m-0 text-sm leading-[1.65] text-term-mid">Ongoing maintenance and support after delivery, so each application remains reliable and in use. New partner projects are onboarded each semester.</p>
         </div>
         <div class="bg-term-bg px-7 py-6">
           <div class="flex justify-between items-baseline gap-4 mb-2">
-            <h4 class="m-0 text-[15px] font-semibold">Accessible support</h4>
+            <h3 class="m-0 text-[15px] font-semibold">Accessible support</h3>
           </div>
           <p class="font-sans m-0 text-sm leading-[1.65] text-term-mid">In-person meetings most weeks, virtual meetings as needed, and email and Discord availability nearly 24/7.</p>
         </div>

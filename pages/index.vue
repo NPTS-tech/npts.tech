@@ -35,11 +35,11 @@ usePageSeo({
     </div>
 
     <div class="px-5 md:px-10 py-14 md:py-[68px]">
-      <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-[26px]">[ WHAT WE DO ]</div>
+      <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em] mb-[26px]">[ WHAT WE DO ]</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-term-line border border-term-line">
         <NuxtLink to="/programs" class="group bg-term-bg hover:bg-term-card px-7 py-[26px] flex flex-col">
           <div class="flex justify-between items-baseline mb-[10px]">
-            <h4 class="m-0 text-base font-semibold group-hover:text-term-acc">Long-term support</h4>
+            <h3 class="m-0 text-base font-semibold group-hover:text-term-acc">Long-term support</h3>
             <span class="text-xs text-term-acc">active</span>
           </div>
           <p class="font-sans text-sm leading-[1.6] text-term-mid m-0 mb-4">Hosting and long-term support for the software nonprofits rely on, including tools built by student engineering teams.</p>
@@ -47,7 +47,7 @@ usePageSeo({
         </NuxtLink>
         <NuxtLink to="/careers#interest-form" class="group bg-term-bg hover:bg-term-card px-7 py-[26px] flex flex-col">
           <div class="flex justify-between items-baseline mb-[10px]">
-            <h4 class="m-0 text-base font-semibold group-hover:text-term-acc">Volunteer programs &amp; internships</h4>
+            <h3 class="m-0 text-base font-semibold group-hover:text-term-acc">Volunteer programs &amp; internships</h3>
             <span class="text-xs text-term-acc">active</span>
           </div>
           <p class="font-sans text-sm leading-[1.6] text-term-mid m-0 mb-4">Opportunities for students of the experiential learning programs we work with.</p>

@@ -2,9 +2,12 @@
 import type { FactSheet } from '~/utils/factSheets'
 import { renderFactSheetInline } from '~/utils/factSheets'
 
-defineProps<{
+const props = withDefaults(defineProps<{
   sheets: FactSheet[]
-}>()
+  headingLevel?: 'h2' | 'h3'
+}>(), {
+  headingLevel: 'h3',
+})
 </script>
 
 <template>
@@ -20,7 +23,7 @@ defineProps<{
     >
       <div class="flex-1">
         <div class="flex flex-wrap items-baseline gap-3 mb-2">
-          <h3 class="text-[18px] md:text-[20px] font-medium m-0">{{ sheet.title }}</h3>
+          <component :is="props.headingLevel" class="text-[18px] md:text-[20px] font-medium m-0">{{ sheet.title }}</component>
           <span v-if="sheet.draft" class="text-xs text-term-warn">draft</span>
         </div>
         <ul class="list-disc pl-5 m-0 space-y-1.5 font-sans text-sm leading-[1.6] text-term-mid">

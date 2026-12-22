@@ -71,7 +71,7 @@ usePageSeo({
     <PartnerMarquee label="Partner organizations" class="border-b border-term-line" />
     <div class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line">
       <div class="flex flex-wrap gap-2 items-baseline justify-between mb-8">
-        <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em]">[ OUR WORK ]</div>
+        <h2 class="text-[13px] md:text-base text-term-acc tracking-[0.1em]">[ OUR WORK ]</h2>
         <div class="text-[13px] text-term-dim">{{ projects.length }} total · {{ maintenanceCount }} in maintenance · {{ inProgressCount }} in progress</div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

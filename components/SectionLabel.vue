@@ -1,4 +1,11 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+  as?: 'div' | 'h2' | 'h3'
+}>(), {
+  as: 'div',
+})
+</script>
+
 <template>
-  <!-- Green "[ LABEL ]" heading used above sections. Spacing comes from the class passed in, e.g. class="mb-5". -->
-  <div class="text-[13px] md:text-base text-term-acc tracking-[0.1em] uppercase">[ <slot /> ]</div>
+  <component :is="as" class="text-[13px] md:text-base text-term-acc tracking-[0.1em] uppercase">[ <slot /> ]</component>
 </template>

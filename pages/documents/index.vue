@@ -18,7 +18,7 @@ usePageSeo({
     </div>
     <div v-for="category in documentCategories" :key="category.slug" class="px-5 md:px-10 py-14 md:py-[68px] border-b border-term-line last:border-b-0">
       <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-3 md:gap-10 mb-8">
-        <NuxtLink :to="`/documents/${category.slug}`" class="hover:opacity-80 tap-target"><SectionLabel>{{ category.label }}</SectionLabel></NuxtLink>
+        <NuxtLink :to="`/documents/${category.slug}`" class="hover:opacity-80 tap-target"><SectionLabel as="h2">{{ category.label }}</SectionLabel></NuxtLink>
         <p class="font-sans text-sm text-term-dim m-0 max-w-[62ch] md:text-right">{{ category.description }}</p>
       </div>
       <SheetRows v-if="category.source === 'fact-sheet'" :sheets="factSheetsFor(category.label)" />

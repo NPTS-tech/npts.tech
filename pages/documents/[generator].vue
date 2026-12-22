@@ -22,8 +22,8 @@ usePageSeo({ title: category.label, description: category.description })
       <p class="font-sans text-[17px] md:text-[19px] leading-[1.6] text-term-mid m-0 max-w-[62ch] text-pretty">{{ category.description }}</p>
     </div>
     <div class="px-5 md:px-10 py-14 md:py-[68px]">
-      <SheetRows v-if="category.source === 'fact-sheet'" :sheets="sheets" />
-      <DocumentList v-else :documents="documents" />
+      <SheetRows v-if="category.source === 'fact-sheet'" :sheets="sheets" heading-level="h2" />
+      <DocumentList v-else :documents="documents" heading-level="h2" />
     </div>
   </div>
 </template>

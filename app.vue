@@ -1,8 +1,14 @@
 <template>
   <!-- Column layout: main grows to fill the screen, so the footer sits at the bottom of short pages. -->
   <div class="min-h-screen flex flex-col bg-term-bg text-term-fg font-sans">
-    <NavBar />
-    <main class="flex-1">
+    <a
+      href="#main"
+      class="fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0 bg-term-bg text-term-fg border border-term-acc px-4 py-3 text-sm font-sans"
+    >Skip to content</a>
+    <header>
+      <NavBar />
+    </header>
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <NuxtPage />
     </main>
     <AppFooter />

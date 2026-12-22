@@ -9,7 +9,7 @@
         :class="{ 'border-b border-term-line': index < documents.length - 1 }"
       >
         <div class="flex-1">
-          <h3 class="text-[18px] font-medium m-0 mb-1">{{ doc.title }}</h3>
+          <component :is="props.headingLevel" class="text-[18px] font-medium m-0 mb-1">{{ doc.title }}</component>
           <div class="text-xs text-term-dim">PDF</div>
         </div>
         <a
@@ -26,7 +26,10 @@
 <script setup lang="ts">
 import type { PublishedDocument } from '~/utils/documents'
 
-defineProps<{
+const props = withDefaults(defineProps<{
   documents: PublishedDocument[]
-}>()
+  headingLevel?: 'h2' | 'h3'
+}>(), {
+  headingLevel: 'h3',
+})
 </script>
