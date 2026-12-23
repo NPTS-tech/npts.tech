@@ -143,7 +143,11 @@ export async function buildGenerator(
   }
 
   const fonts = buildFontCss(config);
-  const css = fs.readFileSync(path.join(config.root, config.css), 'utf8');
+  const brandCssPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'brand.css');
+  const css = [
+    fs.readFileSync(brandCssPath, 'utf8'),
+    fs.readFileSync(path.join(config.root, config.css), 'utf8'),
+  ].join('\n');
   const documents = await config.documents(data);
   if (!Array.isArray(documents) || !documents.length) {
     throw new Error('Generator produced no documents for this data file.');

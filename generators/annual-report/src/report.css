@@ -1,19 +1,3 @@
-:root {
-  /* Brand tokens taken from npts.tech/tailwind-npts.js (oklch, hue 150). */
-  --term-bg: oklch(0.17 0.008 150);
-  --term-deep: oklch(0.13 0.008 150);
-  --term-card: oklch(0.20 0.008 150);
-  --term-line: oklch(0.28 0.020 150);
-  --term-rule: oklch(0.34 0.020 150);
-  --term-dim: oklch(0.55 0.010 150);
-  --term-mid: oklch(0.72 0.010 150);
-  --term-fg: oklch(0.93 0.006 150);
-  --term-acc: oklch(0.82 0.170 150);
-  --term-acc-hi: oklch(0.90 0.170 150);
-  --term-warn: oklch(0.72 0.090 90);
-
-}
-
 * { box-sizing: border-box; }
 
 @page {
