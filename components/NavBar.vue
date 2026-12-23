@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
         <NuxtLink v-for="p in pages" :key="p.to" :to="p.to" class="hover:text-term-acc">{{ p.label }}</NuxtLink>
       </div>
       <div class="hidden lg:flex items-center gap-[10px]">
-        <NuxtLink to="/support" class="text-[13px] text-term-mid border border-term-rule px-[14px] py-[9px] hover:border-term-acc hover:text-term-acc">Request support</NuxtLink>
+        <NuxtLink to="/support" class="text-[13px] text-term-mid border border-term-control px-[14px] py-[9px] hover:border-term-acc hover:text-term-acc">Request support</NuxtLink>
         <NuxtLink to="/donate" class="text-[13px] font-semibold text-term-bg bg-term-acc px-[15px] py-[10px] hover:bg-term-accHi">Donate</NuxtLink>
       </div>
 
@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
         <NuxtLink to="/donate" class="min-h-[44px] inline-flex items-center text-[13px] font-semibold text-term-bg bg-term-acc px-[14px] hover:bg-term-accHi">Donate</NuxtLink>
         <button
           type="button"
-          class="min-h-[44px] inline-flex items-center gap-1 text-[13px] text-term-mid border border-term-rule px-[14px] hover:border-term-acc hover:text-term-acc"
+          class="min-h-[44px] inline-flex items-center gap-1 text-[13px] text-term-mid border border-term-control px-[14px] hover:border-term-acc hover:text-term-acc"
           :aria-expanded="mobileOpen"
           aria-controls="mobile-menu"
           @click="mobileOpen = !mobileOpen"
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
           <div class="font-sans text-xs text-term-dim mt-1">{{ a.hint }} →</div>
         </NuxtLink>
       </div>
-      <NuxtLink to="/support" class="block text-center text-[13px] text-term-mid border border-term-rule px-[14px] py-3.5 mt-5 hover:border-term-acc hover:text-term-acc">Request support</NuxtLink>
+      <NuxtLink to="/support" class="block text-center text-[13px] text-term-mid border border-term-control px-[14px] py-3.5 mt-5 hover:border-term-acc hover:text-term-acc">Request support</NuxtLink>
     </div>
   </nav>
 </template>

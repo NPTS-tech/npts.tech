@@ -39,6 +39,8 @@ Each generator owns its content and presentation:
 - `src/generate.mjs` — thin CLI wrapper around `@npts/pdf-kit`'s `runCli`.
 - `dist/` — generated PDFs and optional HTML. Ignored by git.
 
+All generator stylesheets receive the shared `--term-*` tokens from `packages/pdf-kit/src/brand.css`; `pdf-kit` prepends them to each generator's CSS. Keep that token file aligned with `../tailwind-npts.js` and `../tailwind.config.js` instead of adding a local palette.
+
 `documents(data)` returns one or more `{ name, title, year, html, publish }` entries. `name` is the local output basename. `title` (required when published) and `year` (optional) are used in the site document listing. `publish: false` builds locally but keeps the PDF off the site; drafts use it.
 
 ### Shared facts

@@ -55,14 +55,15 @@ pnpm --filter @npts/annual-report run build -- data/2026.yml --out-dir dist --ht
 
 ## Branding
 
-Colors and type come from `npts.tech/tailwind-npts.js` and `npts.tech/tailwind.config.js`:
+Colors and type come from `npts.tech/tailwind-npts.js` and `npts.tech/tailwind.config.js`. The shared PDF tokens live in `generators/packages/pdf-kit/src/brand.css` and are prepended to every generator stylesheet:
 
 | Token | Value | Use |
 |---|---|---|
-| `bg` / `deep` | `oklch(0.17 0.008 150)` / `oklch(0.13 0.008 150)` | Page background / grid lines |
-| `fg` / `mid` / `dim` | `oklch(0.93 0.006 150)` / `0.72` / `0.55` (hue 150) | Text on every page |
-| `acc` | `oklch(0.82 0.170 150)` | Accent across the report |
-| `card` / `line` | `oklch(0.20 0.008 150)` / `oklch(0.28 0.020 150)` | Card fills and hairline rules |
+| `bg` / `deep` | `oklch(0.14 0.008 150)` / `oklch(0.10 0.008 150)` | Page background / grid lines |
+| `fg` / `mid` / `dim` | `oklch(0.93 0.006 150)` / `0.72` / `0.59` (hue 150) | Text on every page |
+| `acc` / `acc-hi` | `oklch(0.82 0.170 150)` / `oklch(0.90 0.170 150)` | Accent across the report |
+| `card` / `line` | `oklch(0.17 0.008 150)` / `oklch(0.25 0.020 150)` | Card fills and hairline rules |
+| `rule` / `control` | `oklch(0.34 0.020 150)` / `oklch(0.50 0.020 150)` | Decorative rules / form-control borders |
 | `sans` / `mono` | IBM Plex Sans / IBM Plex Mono | Prose / labels, numbers, metadata |
 
 Fonts are self-hosted from `@fontsource` packages and embedded in the PDF, so output is identical on any machine. Page size is US Letter. The dark terminal grid theme runs across every page — cover, interior, and back cover — with light Plex text and the bright green accent on the `term-bg` background. Interior pages differ in density, not palette: cards use `term-card`, rules use `term-line`, and every sheet carries the grid.
